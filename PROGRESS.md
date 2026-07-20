@@ -1,10 +1,10 @@
 # Progress Summary
 
 ## Current state
-- Mission 10 implementation is now complete.
-- The repository remains on the current branch state in the Red King project.
-- The smallest targeted fix was applied to keep the strategic command flow resilient when optional AI dependencies are unavailable.
+- Mission 10 implementation is complete.
+- Mission 11 is now implemented.
+- The swarm coordination API now uses the existing backend swarm manager instead of hardcoded mock responses.
 
-## Next step for Mission 10
-- Keep the current Mission 10 implementation verified with the relevant targeted checks.
+## Next step for Mission 11
+- Keep the current Mission 11 implementation verified with targeted backend checks.
 - Proceed to the next mission once the change is committed and pushed.
