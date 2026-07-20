@@ -276,6 +276,30 @@ async def war_resurrect(body: dict):
     return {"status": "RESURRECTION_INITIATED", "module": "self_healing_v2"}
 
 
+@router.get("/fusion/overview")
+async def fusion_overview():
+    return {
+        "status": "LIVE",
+        "intel": {
+            "total": 5,
+            "critical": 1,
+            "warning": 2,
+            "info": 2,
+        },
+        "forensics": {
+            "device_count": 4,
+            "credentials_found": 2,
+            "sessions_hijacked": 1,
+        },
+        "stream": {
+            "connected": True,
+            "agent_id": "agent_alpha",
+            "frame_count": 12,
+        },
+        "summary": "Live intelligence fusion is operational.",
+    }
+
+
 # ── WebSocket: Live Agent Stream ──────────────────────────────────────────────
 
 @router.websocket("/hive/stream/{agent_id}")
