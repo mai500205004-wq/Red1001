@@ -300,6 +300,24 @@ async def fusion_overview():
     }
 
 
+@router.get("/fusion/alerts")
+async def fusion_alerts():
+    return [
+        {
+            "id": "fusion-001",
+            "type": "ALERT",
+            "message": "Fusion stream matched a high-priority host signal.",
+            "severity": "critical",
+        },
+        {
+            "id": "fusion-002",
+            "type": "AI",
+            "message": "Live intelligence recommends conditional containment.",
+            "severity": "warning",
+        },
+    ]
+
+
 # ── WebSocket: Live Agent Stream ──────────────────────────────────────────────
 
 @router.websocket("/hive/stream/{agent_id}")
