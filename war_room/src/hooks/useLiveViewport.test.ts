@@ -36,7 +36,9 @@ class FakeSocket {
 
 test('normalizes screen frame payloads and caps reconnect delay', () => {
   assert.equal(normalizeFramePayload({ type: 'SCREEN_FRAME', data: 'abc123' }), 'data:image/jpeg;base64,abc123');
+  assert.equal(normalizeFramePayload(JSON.stringify({ type: 'SCREEN_FRAME', data: 'abc123' })), 'data:image/jpeg;base64,abc123');
   assert.equal(normalizeFramePayload('raw-frame'), 'raw-frame');
+  assert.equal(normalizeFramePayload({ type: 'OTHER', data: 'abc123' }), null);
   assert.equal(calculateReconnectDelay(1, 500, 4000), 500);
   assert.equal(calculateReconnectDelay(3, 500, 4000), 2000);
   assert.equal(calculateReconnectDelay(8, 500, 4000), 4000);
