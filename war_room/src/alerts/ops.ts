@@ -92,8 +92,8 @@ export const fetchIntel = async (): Promise<Alert[]> => {
       if (alerts.length > 0) {
         return alerts;
       }
-    } catch (err) {
-      console.error(`Failed to fetch intel from ${endpoint}:`, err);
+    } catch {
+      // Ignore transient fetch errors and continue to alternate sources.
     }
   }
 

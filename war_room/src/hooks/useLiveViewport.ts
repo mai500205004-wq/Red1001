@@ -30,6 +30,16 @@ export const calculateReconnectDelay = (attempt: number, base: number, max: numb
 
 export const normalizeFramePayload = (payload: unknown) => {
   if (typeof payload === 'string') {
+    try {
+      const parsed = JSON.parse(payload);
+      const normalized = normalizeFramePayload(parsed);
+      if (normalized !== null) {
+        return normalized;
+      }
+    } catch {
+      return payload;
+    }
+
     return payload;
   }
 
@@ -196,21 +206,16 @@ export const useLiveViewport = ({ agentId, reconnectBaseDelayMs = 1000, reconnec
     if (!socket) return;
 
     const handleMessage = (event: MessageEvent) => {
-      try {
-        const payload = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        const normalized = normalizeFramePayload(payload);
-        if (normalized) {
-          setFrame(normalized);
-          framesReceived.current += 1;
-          const now = Date.now();
-          if (now - lastTime.current >= 1000) {
-            setFps(framesReceived.current);
-            framesReceived.current = 0;
-            lastTime.current = now;
-          }
+      const normalized = normalizeFramePayload(event.data);
+      if (normalized) {
+        setFrame(normalized);
+        framesReceived.current += 1;
+        const now = Date.now();
+        if (now - lastTime.current >= 1000) {
+          setFps(framesReceived.current);
+          framesReceived.current = 0;
+          lastTime.current = now;
         }
-      } catch (error) {
-        console.error('Frame decode error', error);
       }
     };
 

@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Rajdhani', 'Fira Code', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply min-h-screen overflow-hidden bg-[#080808] text-[#d4d4d4] antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(34, 211, 238, 0.12), transparent 22%),
+      radial-gradient(circle at bottom right, rgba(79, 70, 229, 0.14), transparent 24%),
+      linear-gradient(rgba(0, 255, 60, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 60, 0.018) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 24px 24px, 24px 24px;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply rounded-2xl border border-slate-800/80 bg-slate-950/70 backdrop-blur;
+  }
+
+  .panel-glass {
+    @apply rounded-2xl border border-slate-800/80 bg-[rgba(6,10,16,0.9)] shadow-[0_18px_35px_rgba(0,0,0,0.24)];
+  }
+
+  .ops-panel {
+    @apply overflow-hidden rounded-2xl border border-slate-800/80 bg-[rgba(6,10,16,0.9)] shadow-[0_18px_35px_rgba(0,0,0,0.24)];
+  }
+
+  .ops-topbar-action {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-800/80 bg-slate-900/70 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-300 transition hover:border-cyan-400/30 hover:text-cyan-200;
+  }
+
+  .ops-nav-chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-slate-800/80 bg-slate-900/70 px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.3em] text-slate-400 transition hover:border-cyan-400/30 hover:text-cyan-200;
+  }
+
+  .ops-nav-chip.active {
+    @apply border-cyan-400/20 bg-cyan-400/10 text-cyan-200;
+  }
+
+  .text-neon-red {
+    color: #ff003c;
+    filter: drop-shadow(0 0 6px rgba(255, 0, 60, 0.55));
+  }
+
+  .text-neon-cyan {
+    color: #00f3ff;
+    filter: drop-shadow(0 0 6px rgba(0, 243, 255, 0.55));
+  }
+
+  .text-neon-green {
+    color: #10b981;
+    filter: drop-shadow(0 0 5px rgba(16, 185, 129, 0.5));
+  }
+
+  .shell-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(239, 68, 68, 0.15) transparent;
+  }
+
+  .shell-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .shell-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .shell-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(239, 68, 68, 0.15);
+    border-radius: 9999px;
+    transition: background 0.2s;
+  }
+
+  .shell-scrollbar:hover::-webkit-scrollbar-thumb {
+    background: rgba(239, 68, 68, 0.3);
+  }
+
+  .shell-scrollbar::-webkit-scrollbar-thumb:active {
+    background: rgba(239, 68, 68, 0.5);
+  }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(127, 29, 29, 0.4) transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(127, 29, 29, 0.4);
+    border-radius: 9999px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(239, 68, 68, 0.4);
+  }
+
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 0%,
+      rgba(255,255,255,0.07) 50%,
+      rgba(255,255,255,0.03) 100%
+    );
+    background-size: 400% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  .empty-state {
+    @apply flex flex-col items-center justify-center gap-3 py-8 text-center;
+    animation: fadeIn 0.3s ease-out both;
+  }
+
+  .border-glow-red {
+    border-color: rgba(239, 68, 68, 0.35);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.1);
+  }
+
+  .border-glow-cyan {
+    border-color: rgba(0, 243, 255, 0.35);
+    box-shadow: 0 0 12px rgba(0, 243, 255, 0.1);
+  }
+
+  .border-glow-emerald {
+    border-color: rgba(16, 185, 129, 0.35);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -400% 0; }
+  100% { background-position: 400% 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 255, 60, 0.015) 50%,
+    rgba(0, 255, 60, 0.03) 50.5%,
+    transparent 51%
+  );
+  background-size: 100% 4px;
+  animation: scanline 10s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
